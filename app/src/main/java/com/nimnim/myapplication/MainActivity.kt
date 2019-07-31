@@ -76,7 +76,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 startActivity(intent)
             }
             R.id.nav_gallery -> {
-
+                // Handle the camera action
+                val intent = Intent(this, DashboardActivity::class.java).apply {
+                    putExtra(EXTRA_MESSAGE, "champion")
+                }
+                startActivity(intent)
             }
             R.id.nav_slideshow -> {
 
