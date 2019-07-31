@@ -136,7 +136,7 @@ class CollectionDemoFragment : Fragment() {
 // and NOT a FragmentPagerAdapter.
 class DemoCollectionPagerAdapter(fm: FragmentManager) : FragmentStatePagerAdapter(fm) {
 
-    override fun getCount(): Int  = 100
+    override fun getCount(): Int  = 3
 
     override fun getItem(i: Int): Fragment {
         val fragment = DemoObjectFragment()
@@ -148,7 +148,7 @@ class DemoCollectionPagerAdapter(fm: FragmentManager) : FragmentStatePagerAdapte
     }
 
     override fun getPageTitle(position: Int): CharSequence {
-        return "OBJECT ${(position + 1)}"
+        return "P ${(position + 1)}"
     }
 }
 
