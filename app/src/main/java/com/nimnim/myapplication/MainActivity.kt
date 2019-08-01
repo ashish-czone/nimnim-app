@@ -13,31 +13,28 @@ import com.google.android.material.navigation.NavigationView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import android.view.Menu
+import android.widget.Button
+import com.nimnim.myapplication.ui.RegisterActivity
 import com.nimnim.myapplication.ui.login.LoginActivity
 
-class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
+class MainActivity : AppCompatActivity(){
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        val toolbar: Toolbar = findViewById(R.id.toolbar)
-        setSupportActionBar(toolbar)
 
-        val fab: FloatingActionButton = findViewById(R.id.fab)
-        fab.setOnClickListener { view ->
-            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                .setAction("Action", null).show()
+        val login:Button = findViewById(R.id.login);
+        login.setOnClickListener {
+            val intent = Intent(this, LoginActivity::class.java);
+            startActivity(intent);
         }
-        val drawerLayout: DrawerLayout = findViewById(R.id.drawer_layout)
-        val navView: NavigationView = findViewById(R.id.nav_view)
-        val toggle = ActionBarDrawerToggle(
-            this, drawerLayout, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close
-        )
-        drawerLayout.addDrawerListener(toggle)
-        toggle.syncState()
 
-        navView.setNavigationItemSelectedListener(this)
+        val  register:Button = findViewById(R.id.register);
+        register.setOnClickListener {
+            val intent = Intent(this, RegisterActivity::class.java);
+            startActivity(intent);
+        }
     }
 
     override fun onBackPressed() {
@@ -65,38 +62,5 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         }
     }
 
-    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        // Handle navigation view item clicks here.
-        when (item.itemId) {
-            R.id.nav_home -> {
-                // Handle the camera action
-                val intent = Intent(this, LoginActivity::class.java).apply {
-                    putExtra(EXTRA_MESSAGE, "champion")
-                }
-                startActivity(intent)
-            }
-            R.id.nav_gallery -> {
-                // Handle the camera action
-                val intent = Intent(this, DashboardActivity::class.java).apply {
-                    putExtra(EXTRA_MESSAGE, "champion")
-                }
-                startActivity(intent)
-            }
-            R.id.nav_slideshow -> {
 
-            }
-            R.id.nav_tools -> {
-
-            }
-            R.id.nav_share -> {
-
-            }
-            R.id.nav_send -> {
-
-            }
-        }
-        val drawerLayout: DrawerLayout = findViewById(R.id.drawer_layout)
-        drawerLayout.closeDrawer(GravityCompat.START)
-        return true
-    }
 }

@@ -19,11 +19,12 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
+import com.nimnim.myapplication.DashboardActivity
 
 import com.nimnim.myapplication.R
 import com.nimnim.myapplication.ui.RegisterActivity
 
-class LoginActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener{
+class LoginActivity : AppCompatActivity(){
 
     private lateinit var loginViewModel: LoginViewModel
 
@@ -32,18 +33,6 @@ class LoginActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelect
 
         setContentView(R.layout.activity_login)
 
-        val toolbar: Toolbar = findViewById(R.id.toolbar)
-        setSupportActionBar(toolbar)
-
-        val drawerLayout: DrawerLayout = findViewById(R.id.drawer_layout)
-        val navView: NavigationView = findViewById(R.id.nav_view)
-        val toggle = ActionBarDrawerToggle(
-            this, drawerLayout, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close
-        )
-        drawerLayout.addDrawerListener(toggle)
-        toggle.syncState()
-
-        navView.setNavigationItemSelectedListener(this)
 
         val register_link = findViewById<TextView>(R.id.register_link);
         register_link.setOnClickListener {
@@ -131,42 +120,15 @@ class LoginActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelect
             "$welcome $displayName",
             Toast.LENGTH_LONG
         ).show()
+        val intent = Intent(this, DashboardActivity::class.java)
+        startActivity(intent)
     }
 
     private fun showLoginFailed(@StringRes errorString: Int) {
         Toast.makeText(applicationContext, errorString, Toast.LENGTH_SHORT).show()
     }
 
-    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        // Handle navigation view item clicks here.
-        when (item.itemId) {
-            R.id.nav_home -> {
-                // Handle the camera action
-                val intent = Intent(this, LoginActivity::class.java).apply {
-                    putExtra(AlarmClock.EXTRA_MESSAGE, "champion")
-                }
-                startActivity(intent)
-            }
-            R.id.nav_gallery -> {
 
-            }
-            R.id.nav_slideshow -> {
-
-            }
-            R.id.nav_tools -> {
-
-            }
-            R.id.nav_share -> {
-
-            }
-            R.id.nav_send -> {
-
-            }
-        }
-        val drawerLayout: DrawerLayout = findViewById(R.id.drawer_layout)
-        drawerLayout.closeDrawer(GravityCompat.START)
-        return true
-    }
 }
 
 /**

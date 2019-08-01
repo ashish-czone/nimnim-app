@@ -1,5 +1,6 @@
 package com.nimnim.myapplication
 
+import android.net.Uri
 import android.os.Bundle
 import android.view.*
 import android.widget.TextView
@@ -13,14 +14,18 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentPagerAdapter
 import androidx.fragment.app.FragmentStatePagerAdapter
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.PagerAdapter
+import com.nimnim.myapplication.ui.ServicesFragment
 
 
+class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener, ServicesFragment.OnFragmentInteractionListener {
 
-class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
-
+    override fun onFragmentInteraction(uri: Uri) {
+        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+    }
 
 
     var mDemoCollectionPagerAdapter: DemoCollectionPagerAdapter? = null
@@ -44,11 +49,7 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
         mViewPager.setAdapter(mDemoCollectionPagerAdapter);
 
 
-        val fab: FloatingActionButton = findViewById(R.id.fab)
-        fab.setOnClickListener { view ->
-            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                .setAction("Action", null).show()
-        }
+
         val drawerLayout: DrawerLayout = findViewById(R.id.drawer_layout)
         val navView: NavigationView = findViewById(R.id.nav_view)
         val toggle = ActionBarDrawerToggle(
@@ -113,37 +114,18 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
     }
 }
 
-class CollectionDemoFragment : Fragment() {
-    // When requested, this adapter returns a DemoObjectFragment,
-    // representing an object in the collection.
-    private lateinit var demoCollectionPagerAdapter: DemoCollectionPagerAdapter
-    private lateinit var viewPager: ViewPager
 
-    override fun onCreateView(inflater: LayoutInflater,
-                              container: ViewGroup?,
-                              savedInstanceState: Bundle?): View? {
-        return inflater.inflate(R.layout.content_dashboard, container, false)
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        demoCollectionPagerAdapter = DemoCollectionPagerAdapter(childFragmentManager)
-        viewPager = view.findViewById(R.id.pager)
-        viewPager.adapter = demoCollectionPagerAdapter
-    }
-}
 
 // Since this is an object collection, use a FragmentStatePagerAdapter,
 // and NOT a FragmentPagerAdapter.
-class DemoCollectionPagerAdapter(fm: FragmentManager) : FragmentStatePagerAdapter(fm) {
+class DemoCollectionPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm) {
 
     override fun getCount(): Int  = 3
 
     override fun getItem(i: Int): Fragment {
-        val fragment = DemoObjectFragment()
-        fragment.arguments = Bundle().apply {
-            // Our object is just an integer :-P
-            putInt(ARG_OBJECT, i + 1)
-        }
+
+        val fragment = ServicesFragment()
+
         return fragment
     }
 
