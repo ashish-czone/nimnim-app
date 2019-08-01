@@ -14,16 +14,25 @@
         android:background="@drawable/gradient_background"
         tools:context=".ui.login.LoginActivity">
 
+
+    <ImageView
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:src="@drawable/nimnim_logo_gree"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="25dp"
+    />
     <EditText
             android:id="@+id/username"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="24dp"
-            android:layout_marginTop="96dp"
+            android:layout_marginTop="250dp"
             android:layout_marginEnd="24dp"
             android:textColor="@color/white"
             android:textColorHint="@color/white80"
-
             android:backgroundTint="@color/white"
             android:hint="NAME"
             android:inputType="textEmailAddress"
@@ -41,7 +50,6 @@
             android:layout_marginEnd="24dp"
             android:textColor="@color/white"
             android:textColorHint="@color/white80"
-
             android:backgroundTint="@color/white"
             android:hint="NUMBER"
             android:imeActionLabel="@string/action_sign_in_short"
@@ -78,6 +86,56 @@
               app:layout_constraintEnd_toEndOf="parent"
               app:layout_constraintStart_toStartOf="parent"
               app:layout_constraintTop_toBottomOf="@+id/login"
+              android:text="or"
+              android:textColor="@color/white"
+              android:id="@+id/or"
+    />
+    <Button
+            android:id="@+id/google_btn"
+            android:enabled="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="64dp"
+            android:text="SIGN IN USING GOOGLE"
+            android:background="@drawable/my_botton"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/or"
+            app:layout_constraintVertical_bias="0" />
+
+    <Button
+            android:id="@+id/fb_btn"
+            android:enabled="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="64dp"
+            android:text="SIGN IN USING FACEBOOK"
+            android:background="@drawable/my_botton"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/google_btn"
+            app:layout_constraintVertical_bias="0"/>
+
+
+    <TextView android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_gravity="start"
+              android:layout_marginStart="24dp"
+              android:layout_marginTop="8dp"
+              android:layout_marginEnd="24dp"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toBottomOf="@+id/fb_btn"
               android:text="Do not have an account?"
               android:textColor="@color/white"
               android:id="@+id/textView1"
@@ -97,7 +155,6 @@
               android:textColor="@color/white"
               android:textStyle="bold"
               android:text="SIGN UP"
-              android:background="@color/colorAccent"
     />
 
     <ProgressBar
@@ -115,22 +172,24 @@
             app:layout_constraintStart_toStartOf="@+id/password"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.3"/>
-    <CheckBox
-            android:text="Keep me signed in"
-            android:textColor="@color/white"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:id="@+id/checkBox" tools:layout_editor_absoluteY="203dp"
-            tools:layout_editor_absoluteX="26dp"
-    />
-    <TextView android:layout_width="wrap_content"
+    <CheckBox android:text="Keep me signed in"
+              app:buttonTint="@color/white80"
+              android:textColor="@color/white"
+              android:layout_width="wrap_content"
               android:layout_height="wrap_content"
-              android:layout_gravity="start"
-              android:layout_marginStart="24dp"
-              android:layout_marginTop="8dp"
-              android:layout_marginEnd="24dp"
+              android:id="@+id/checkBox"
               app:layout_constraintEnd_toEndOf="parent"
               app:layout_constraintStart_toStartOf="parent"
-              app:layout_constraintTop_toBottomOf="@+id/login"
+              app:layout_constraintTop_toBottomOf="@+id/password"
+              app:layout_constraintHorizontal_bias="0.1"/>
+    <TextView android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginStart="220dp"
+              android:layout_marginEnd="24dp"
+              android:layout_marginTop="8dp"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toBottomOf="@+id/password"
               android:text="FORGOT PASSWORD"
               android:textColor="@color/white"
               android:id="@+id/textView2"
