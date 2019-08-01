@@ -16,6 +16,7 @@
 
 
     <ImageView
+            android:id="@+id/logo"
             android:layout_width="200dp"
             android:layout_height="200dp"
             android:src="@drawable/nimnim_logo_gree"
@@ -29,7 +30,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="24dp"
-            android:layout_marginTop="250dp"
+            android:layout_marginTop="24dp"
             android:layout_marginEnd="24dp"
             android:textColor="@color/white"
             android:textColorHint="@color/white80"
@@ -39,7 +40,7 @@
             android:selectAllOnFocus="true"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toBottomOf="@+id/logo"/>
 
     <EditText
             android:id="@+id/password"

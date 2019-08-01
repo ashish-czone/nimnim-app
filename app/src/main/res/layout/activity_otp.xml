@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingBottom="@dimen/activity_vertical_margin"
+        android:paddingLeft="@dimen/activity_horizontal_margin"
+        android:paddingRight="@dimen/activity_horizontal_margin"
+        android:paddingTop="@dimen/activity_vertical_margin"
+        android:background="@drawable/gradient_background"
+        tools:context=".OtpActivity">
+
+    <ImageView
+            android:id="@+id/logo"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:src="@drawable/nimnim_logo_gree"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="25dp"
+    />
+    <TextView android:layout_width="250dp"
+              android:layout_height="wrap_content"
+              android:gravity="center"
+              android:layout_marginStart="24dp"
+              android:layout_marginTop="50dp"
+              android:layout_marginEnd="24dp"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toBottomOf="@+id/logo"
+              android:text="We have sent you an OTP on your number please fill it to register with the app"
+              android:textColor="@color/white80"
+              android:id="@+id/otp_helptext"
+              android:textSize="16dp"
+    />
+
+        <EditText
+                android:id="@+id/otp_box1"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="24dp"
+                android:textColor="@color/white"
+                android:textColorHint="@color/white80"
+                android:background="@color/blue_overlay"
+                android:inputType="textPhonetic"
+                android:selectAllOnFocus="true"
+
+        />
+    <EditText
+            android:id="@+id/opt_box2"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/white80"
+            android:background="@color/blue_overlay"
+            android:inputType="textPhonetic"
+            android:selectAllOnFocus="true"
+
+            tools:layout_editor_absoluteY="418dp" tools:layout_editor_absoluteX="16dp"/>
+        <EditText
+                android:id="@+id/opt_box3"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="24dp"
+                android:textColor="@color/white"
+                android:textColorHint="@color/white80"
+                android:background="@color/blue_overlay"
+                android:inputType="textPhonetic"
+                android:selectAllOnFocus="true"
+
+        />
+    <EditText
+            android:id="@+id/opt_box4"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/white80"
+            android:background="@color/blue_overlay"
+            android:inputType="textPhonetic"
+            android:selectAllOnFocus="true"
+
+            tools:layout_editor_absoluteY="414dp" tools:layout_editor_absoluteX="114dp"/>
+
+
+
+    <Button
+            android:id="@+id/create_account"
+            android:enabled="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="64dp"
+            android:text="CREATE ACCOUNT"
+            android:background="@drawable/my_botton"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/otp_input"
+            app:layout_constraintVertical_bias="0.2"
+    />
+
+    <TextView android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_gravity="start"
+              android:layout_marginStart="24dp"
+              android:layout_marginTop="8dp"
+              android:layout_marginEnd="24dp"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toBottomOf="@+id/create_account"
+              android:text="Didn't recieve OTP"
+              android:textColor="@color/white80"
+              android:id="@+id/textView1"
+    />
+
+    <TextView android:layout_width="wrap_content"
+              android:layout_height="15dp"
+              android:layout_gravity="start"
+              android:layout_marginStart="24dp"
+              android:layout_marginTop="8dp"
+              android:layout_marginEnd="24dp"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toBottomOf="@+id/textView1"
+              android:clickable="true"
+              android:id="@+id/register_link"
+              android:textColor="@color/white"
+              android:textStyle="bold"
+              android:text="RESEND OTP"
+    />
+
+
+
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
