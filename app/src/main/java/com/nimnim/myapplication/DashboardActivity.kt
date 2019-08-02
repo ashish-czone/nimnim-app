@@ -18,6 +18,7 @@ import androidx.fragment.app.FragmentPagerAdapter
 import androidx.fragment.app.FragmentStatePagerAdapter
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.PagerAdapter
+import com.google.android.material.bottomappbar.BottomAppBar
 import com.nimnim.myapplication.ui.ServicesFragment
 
 
@@ -37,6 +38,11 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
         setContentView(R.layout.activity_dashboard)
         val toolbar: Toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
+
+        val bottomAppBar:BottomAppBar = findViewById(R.id.bottom_app_bar);
+        bottomAppBar.replaceMenu(R.menu.bottomappbar_menu);
+
+
 
         // Create an adapter that when requested, will return a fragment representing an object in
         // the collection.
