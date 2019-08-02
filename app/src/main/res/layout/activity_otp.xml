@@ -49,9 +49,9 @@
             app:itemCount="4"
             app:lineColor="@color/colorPrimary"
             app:viewType="line"
-            app:layout_constraintStart_toStartOf="@+id/otp_helptext"
             app:layout_constraintTop_toBottomOf="@+id/otp_helptext"
-    />
+            android:layout_marginStart="8dp" app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginEnd="8dp" app:layout_constraintEnd_toEndOf="parent"/>
 
     <Button
             android:id="@+id/create_account"
