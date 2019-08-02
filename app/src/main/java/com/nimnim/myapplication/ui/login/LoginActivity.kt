@@ -20,6 +20,7 @@ import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
 import com.nimnim.myapplication.DashboardActivity
+import com.nimnim.myapplication.LocationActivity
 
 import com.nimnim.myapplication.R
 import com.nimnim.myapplication.ui.RegisterActivity
@@ -120,7 +121,7 @@ class LoginActivity : AppCompatActivity(){
             "$welcome $displayName",
             Toast.LENGTH_LONG
         ).show()
-        val intent = Intent(this, DashboardActivity::class.java)
+        val intent = Intent(this, LocationActivity::class.java)
         startActivity(intent)
     }
 
