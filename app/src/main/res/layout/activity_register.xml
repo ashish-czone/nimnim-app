@@ -64,7 +64,7 @@
             app:layout_constraintTop_toBottomOf="@+id/email"/>
 
     <Button
-            android:id="@+id/login"
+            android:id="@+id/submit_btn"
             android:enabled="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

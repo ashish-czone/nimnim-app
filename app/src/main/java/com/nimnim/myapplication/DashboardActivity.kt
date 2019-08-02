@@ -18,6 +18,7 @@ import androidx.fragment.app.FragmentPagerAdapter
 import androidx.fragment.app.FragmentStatePagerAdapter
 import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.PagerAdapter
+import com.google.android.material.bottomappbar.BottomAppBar
 import com.nimnim.myapplication.ui.ServicesFragment
 
 
@@ -37,6 +38,11 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
         setContentView(R.layout.activity_dashboard)
         val toolbar: Toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
+
+        val bottomAppBar:BottomAppBar = findViewById(R.id.bottom_app_bar);
+        bottomAppBar.replaceMenu(R.menu.bottomappbar_menu);
+
+
 
         // Create an adapter that when requested, will return a fragment representing an object in
         // the collection.
@@ -134,22 +140,3 @@ class DemoCollectionPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm)
     }
 }
 
-private const val ARG_OBJECT = "object"
-
-// Instances of this class are fragments representing a single
-// object in our collection.
-class DemoObjectFragment : Fragment() {
-
-    override fun onCreateView(inflater: LayoutInflater,
-                              container: ViewGroup?,
-                              savedInstanceState: Bundle?): View {
-        return inflater.inflate(R.layout.fragment_collection_object, container, false)
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        arguments?.takeIf { it.containsKey(ARG_OBJECT) }?.apply {
-            val textView: TextView = view.findViewById(android.R.id.text1)
-            textView.text = getInt(ARG_OBJECT).toString()
-        }
-    }
-}
