@@ -38,7 +38,20 @@
               android:id="@+id/otp_helptext"
               android:textSize="16dp"
     />
-
+    <com.mukesh.OtpView
+            android:id="@+id/otp_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:inputType="number"
+            android:itemBackground="@color/colorPrimary"
+            android:textColor="@android:color/white"
+            app:itemCount="4"
+            app:lineColor="@color/colorPrimary"
+            app:viewType="line"
+            app:layout_constraintStart_toStartOf="@+id/otp_helptext"
+            app:layout_constraintTop_toBottomOf="@+id/otp_helptext"
+    />
 
     <Button
             android:id="@+id/create_account"
@@ -54,7 +67,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginTop="8dp" app:layout_constraintTop_toBottomOf="@+id/editText4"/>
+            android:layout_marginTop="8dp"/>
 
     <TextView android:layout_width="wrap_content"
               android:layout_height="wrap_content"
@@ -84,49 +97,7 @@
               android:textStyle="bold"
               android:text="RESEND OTP"
               app:layout_constraintHorizontal_bias="0.502"/>
-    <EditText
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:inputType="numberSigned"
-            android:ems="10"
-            android:id="@+id/editText" android:layout_marginStart="8dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/otp_helptext"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintEnd_toStartOf="@+id/editText3"
-            android:layout_marginEnd="8dp"
 
-            android:maxLength="1"/>
-    <EditText
-            android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:inputType="numberSigned"
-            android:ems="10"
-            android:id="@+id/editText2"
-            app:layout_constraintStart_toEndOf="@+id/editText4" app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintEnd_toEndOf="parent" android:layout_marginStart="8dp" android:layout_marginEnd="8dp"
-            app:layout_constraintTop_toBottomOf="@+id/otp_helptext"
-            android:maxLength="1"/>
-    <EditText
-            android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:inputType="numberSigned"
-            android:ems="10"
-            android:id="@+id/editText4"
-            app:layout_constraintStart_toEndOf="@+id/editText3" app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintEnd_toStartOf="@+id/editText2" android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp" app:layout_constraintTop_toBottomOf="@+id/otp_helptext"
-            android:maxLength="1"/>
-    <EditText
-            android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:inputType="numberSigned"
-            android:ems="10"
-            android:id="@+id/editText3"
-            app:layout_constraintStart_toEndOf="@+id/editText" app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintEnd_toStartOf="@+id/editText4" android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp" app:layout_constraintTop_toBottomOf="@+id/otp_helptext"
-            android:maxLength="1"/>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
