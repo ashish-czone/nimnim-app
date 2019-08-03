@@ -15,20 +15,21 @@
             app:layout_constraintBottom_toBottomOf="parent"
             android:layout_marginTop="108dp"
             app:layout_constraintTop_toTopOf="parent"/>
-    <AutoCompleteTextView
-            android:text="AutoCompleteTextView"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:id="@+id/autoCompleteTextView"
-            android:layout_marginBottom="8dp" app:layout_constraintBottom_toTopOf="@+id/mapView"
-            app:layout_constraintEnd_toEndOf="parent" android:layout_marginEnd="8dp"
-            app:layout_constraintStart_toStartOf="parent" android:layout_marginStart="8dp" android:textSize="12sp"/>
+
+    <fragment android:id="@+id/autocomplete_fragment"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:name="com.google.android.libraries.places.widget.AutocompleteSupportFragment"
+              android:layout_marginBottom="8dp" app:layout_constraintBottom_toTopOf="@+id/mapView"
+              app:layout_constraintEnd_toEndOf="parent" android:layout_marginEnd="8dp"
+              app:layout_constraintStart_toStartOf="parent" android:layout_marginStart="8dp" android:textSize="12sp"
+    />
     <TextView
             android:text="Detect My Location"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/textView4" android:layout_marginBottom="8dp"
-            app:layout_constraintBottom_toTopOf="@+id/autoCompleteTextView"
+            app:layout_constraintBottom_toTopOf="@+id/autocomplete_fragment"
             app:layout_constraintStart_toStartOf="parent" android:layout_marginStart="8dp"
             app:layout_constraintEnd_toEndOf="parent" android:layout_marginEnd="8dp" android:layout_marginTop="8dp"
             app:layout_constraintTop_toTopOf="parent" android:textSize="24sp" android:textStyle="bold"/>
