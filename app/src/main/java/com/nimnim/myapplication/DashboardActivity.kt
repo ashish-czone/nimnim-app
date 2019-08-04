@@ -2,6 +2,7 @@ package com.nimnim.myapplication
 
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.view.*
 import android.widget.TextView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -20,6 +21,7 @@ import androidx.viewpager.widget.ViewPager
 import androidx.viewpager.widget.PagerAdapter
 import com.google.android.material.bottomappbar.BottomAppBar
 import com.nimnim.myapplication.ui.ServicesFragment
+import org.json.JSONObject
 
 
 class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener, ServicesFragment.OnFragmentInteractionListener {
@@ -43,7 +45,21 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
         bottomAppBar.replaceMenu(R.menu.bottomappbar_menu);
 
 
+        val service = HttpService.getInstance(this);
 
+        val path = "example_endpoint"
+        val params = JSONObject()
+        params.put("email", "foo@email.com")
+        params.put("password", "barpass")
+
+//        service.post(path, params) { response ->
+//            // Parse the result
+//        }
+
+        service.get("/customer/services", JSONObject()){
+            response ->
+            Log.i("response", response.toString());
+        }
         // Create an adapter that when requested, will return a fragment representing an object in
         // the collection.
         //
