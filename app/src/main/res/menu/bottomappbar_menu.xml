@@ -2,18 +2,22 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
       xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
-            android:id="@+id/app_bar_fav"
+            android:id="@+id/bottom_app_bar_home"
             android:icon="@android:drawable/ic_input_add"
-            android:title="Favorite"
+            android:title="Home"
             app:showAsAction="ifRoom"/>
 
     <item
-            android:id="@+id/app_bar_search"
+            android:id="@+id/bottom_app_bar_wallet"
             android:icon="@android:drawable/gallery_thumb"
-            android:title="Search"
+            android:title="Wallet"
             app:showAsAction="ifRoom"/>
     <item
-            android:id="@+id/app_bar_settings"
-            android:title="@string/action_settings"
+            android:id="@+id/bottom_app_bar_history"
+            android:title="History"
+            app:showAsAction="never"/>
+    <item
+            android:id="@+id/bottom_app_bar_profile"
+            android:title="Profile"
             app:showAsAction="never"/>
 </menu>

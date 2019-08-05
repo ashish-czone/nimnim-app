@@ -1,5 +1,6 @@
 package com.nimnim.myapplication
 
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
@@ -43,7 +44,27 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
 
         val bottomAppBar:BottomAppBar = findViewById(R.id.bottom_app_bar);
         bottomAppBar.replaceMenu(R.menu.bottomappbar_menu);
-
+        bottomAppBar.setOnMenuItemClickListener { item ->
+            when(item.itemId) {
+                R.id.bottom_app_bar_home -> {
+                    // Do something for menu item 1
+                    true
+                }
+                R.id.bottom_app_bar_wallet -> {
+                    // Do something for menu item 2
+                    true
+                }
+                R.id.bottom_app_bar_history -> {
+                    // Do something for menu item 2
+                    true
+                }
+                R.id.bottom_app_bar_profile -> {
+                    // Do something for menu item 2
+                    true
+                }
+                else -> false
+            }
+        }
 
         val service = HttpService.getInstance(this);
 
@@ -81,6 +102,8 @@ class DashboardActivity : AppCompatActivity(), NavigationView.OnNavigationItemSe
         toggle.syncState()
 
         navView.setNavigationItemSelectedListener(this)
+
+
     }
 
     override fun onBackPressed() {

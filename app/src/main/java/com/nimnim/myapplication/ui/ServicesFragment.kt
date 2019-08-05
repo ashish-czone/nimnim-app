@@ -1,14 +1,17 @@
 package com.nimnim.myapplication.ui
 
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 
 import com.nimnim.myapplication.R
+import com.nimnim.myapplication.WashFoldActivity
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -44,6 +47,15 @@ class ServicesFragment : Fragment() {
     ): View? {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_services, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val washFoldView = getView()!!.findViewById<TextView>(R.id.wash_and_fold);
+        washFoldView.setOnClickListener {
+            val intent = Intent(activity, WashFoldActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     // TODO: Rename method, update argument and hook method into UI event
