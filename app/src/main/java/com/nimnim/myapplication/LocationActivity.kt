@@ -26,10 +26,12 @@ import com.google.android.libraries.places.api.net.PlacesClient
 import android.R.attr.apiKey
 import android.annotation.SuppressLint
 import android.content.pm.PackageManager
+import android.location.Geocoder
 import android.location.Location
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.google.android.gms.location.*
+import java.io.IOException
 import java.security.Permissions
 
 
@@ -46,6 +48,8 @@ class LocationActivity : AppCompatActivity(), OnMapReadyCallback{
     private lateinit var locationCallback: LocationCallback
 
     private final var MY_PERMISSIONS_REQUEST_READ_CONTACTS = 10
+
+    private var autocompleteFragment:AutocompleteSupportFragment? = null
 
     private var locationRequest = LocationRequest.create()?.apply {
         interval = 10000
@@ -114,14 +118,14 @@ class LocationActivity : AppCompatActivity(), OnMapReadyCallback{
         val placesClient = Places.createClient(this)
 
         // Initialize the AutocompleteSupportFragment.
-        val autocompleteFragment =
+        autocompleteFragment =
             supportFragmentManager.findFragmentById(R.id.autocomplete_fragment) as AutocompleteSupportFragment?
 
 // Specify the types of place data to return.
         autocompleteFragment!!.setPlaceFields(Arrays.asList(Place.Field.ID, Place.Field.NAME))
 
 // Set up a PlaceSelectionListener to handle the response.
-        autocompleteFragment.setOnPlaceSelectedListener(object : PlaceSelectionListener {
+        autocompleteFragment!!.setOnPlaceSelectedListener(object : PlaceSelectionListener {
             override fun onPlaceSelected(place: Place) {
                 // TODO: Get info about the selected place.
                 Log.i("TAG", "Place: " + place.name + ", " + place.id)
@@ -149,6 +153,7 @@ class LocationActivity : AppCompatActivity(), OnMapReadyCallback{
         mapView.onCreate(mapViewBundle)
         mapView.getMapAsync(this)
     }
+
 
     @SuppressLint("MissingPermission")
     override fun onRequestPermissionsResult(requestCode: Int,
@@ -239,5 +244,23 @@ class LocationActivity : AppCompatActivity(), OnMapReadyCallback{
         gmap.setMinZoomPreference(12.0f)
         val ny = LatLng(40.7143528, -74.0059731)
         gmap.moveCamera(CameraUpdateFactory.newLatLng(ny))
+        gmap.setOnCameraIdleListener{
+            val latLng = gmap.cameraPosition.target
+            val geocoder = Geocoder(this@LocationActivity)
+            try {
+                val addressList = geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
+                if (addressList != null && addressList.size > 0) {
+                    val locality = addressList[0].getAddressLine(0)
+                    val country = addressList[0].countryName
+                    if (locality.isNotEmpty() && country.isNotEmpty()) {
+                        //resutText.setText(locality + "  " + country);
+                        autocompleteFragment!!.setText(locality + "  " + country);
+                    }
+                }
+
+            } catch (e: IOException) {
+                e.printStackTrace()
+            }
+        }
     }
 }

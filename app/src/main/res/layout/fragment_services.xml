@@ -13,11 +13,14 @@
             app:layout_constraintTop_toTopOf="parent"
             android:layout_marginTop="20dp"
             app:layout_constraintStart_toStartOf="parent"
+
             android:id="@+id/scrollView2">
 
 
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                          android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:orientation="vertical"
+            >
                 <TextView
 
                         android:layout_width="match_parent"
@@ -143,6 +146,9 @@
                     </TableRow>
 
                 </TableLayout>
+                <View android:layout_width="match_parent" android:layout_height="150dp">
+
+                </View>
             </LinearLayout>
         </ScrollView>
     </androidx.constraintlayout.widget.ConstraintLayout>
